@@ -14,7 +14,7 @@ function more(){
   var c=document.getElementById('ctrls'),q=root.querySelector('.or3d-q');
   if(!c||!q)return false;
   if(root.querySelector('.or3d-more'))return true;
-  var rows=[['.or3d-turn','Turn the map'],['#compass','Face north'],['.or3d-dim','Flat or tilted map'],['#unums','Apartment numbers on the building']];
+  var rows=[['.or3d-turn','Turn the map'],['#compass','Face north'],['#unums','Apartment numbers on the building']];
   if(mob())rows=[['.ptour-map','Take the property tour'],['#zin','Zoom in'],['#zout','Zoom out']].concat(rows);
   rows.push(['.or3d-q','How to use the map']);
   var w=document.createElement('div');w.className='or3d-more';
@@ -61,6 +61,7 @@ function oneLine(){
 }
 
 function hint(){
+  if(UI.siteMap)return true;
   var map=document.getElementById('omap');
   if(!map)return false;
   if(!map.querySelector('.or3d-step')){var h=document.createElement('p');h.className='or3d-step';h.textContent=UI.siteMap?(mob()?'Tap':'Click')+' a building, or pick a floor':(mob()?'Tap':'Click')+' a building to see its floor plans';map.appendChild(h);}

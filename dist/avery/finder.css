@@ -448,7 +448,7 @@ html.or3d-locked #or3d{min-height:0}
 #or3d .c-3d svg{width:16px;height:16px;color:var(--hl);fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 #or3d .c-3d:hover{background:#fbf3e8}
 #or3d .card .cta{margin-top:12px}
-#or3d li.open{margin:0 0 14px;border:1.5px solid var(--hl);border-radius:12px;background:var(--surface-2);box-shadow:inset 3px 0 0 var(--hl),0 8px 18px rgba(0,30,60,.08);overflow:hidden}
+#or3d li.open{margin:0 0 14px;border:1px solid var(--hl);border-radius:12px;background:var(--surface-2);box-shadow:0 0 0 .5px var(--hl),inset 3px 0 0 var(--hl),0 8px 18px rgba(0,30,60,.08);overflow:hidden}
 #or3d li.open>.urow,#or3d li.open>.urow[aria-current],#or3d li.open>.urow:hover,#or3d li.open>.urow.hot{margin:0;border:0;border-radius:0;box-shadow:none;background:transparent}
 #or3d li.open>.card{margin:0;padding-top:2px;border:0;border-radius:0;box-shadow:none;background:transparent}
 #or3d li.open>.card>.c-top,#or3d li.open>.card>.meta,#or3d li.open>.card>.avl{display:none}
@@ -762,3 +762,6 @@ html.or3d-locked #or3d{min-height:0}
 #or3d .s2-rail button span{display:none}
 #or3d .s2-rail .s2-3d{margin:0;flex:none;padding:9px 10px}
 }
+#or3d .fpick .fp-v .sm,#or3d .s2-rail .s2-3d .sm{display:none}
+@media (max-width:767px){#or3d .fpick .fp-v .lg,#or3d .s2-rail .s2-3d .lg{display:none}#or3d .fpick .fp-v .sm,#or3d .s2-rail .s2-3d .sm{display:inline}}
+#or3d.ff .or3d-dim{display:none}

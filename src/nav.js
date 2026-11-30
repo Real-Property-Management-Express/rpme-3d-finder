@@ -72,17 +72,17 @@ var rows=mob()?[
  [I.hand,'See the apartments','Click any building.'],
  [I.reset,'Start over','Press Reset view to go back to the full view.']
 ];
-if(document.getElementById('fpick')){rows.push([I.floors,'Pick a building and floor','Open a building, then use the bar at the top of the map to choose a building and a floor.'],[I.plan,'Floor plan or 3D','Floor plan shows the floor flat from above, with each apartment\u2019s floor plan drawn in its real shape. 3D shows the whole building.'],[mob()?I.tap:I.hand,'See an apartment',(mob()?'Tap':'Click')+' an apartment on the plan to see its price, size and 3D tour.']);}
+if(document.getElementById('fpick')){rows.push([I.floors,'Pick a building and floor',(window.OR3D_UI&&OR3D_UI.siteMap?'Pick a floor on the left to see every building on that floor, or open a building and use the bar at the top of the map.':'Open a building, then use the bar at the top of the map to choose a building and a floor.')],[I.plan,'2D or 3D','2D floor plan shows the floor flat from above, with each apartment\u2019s floor plan drawn in its real shape. 3D view shows the whole building. You stay in the view you pick until you switch.'],[mob()?I.tap:I.hand,'See an apartment',(mob()?'Tap':'Click')+' an apartment on the plan to see its price, size and 3D tour.']);}
 if(window.OR3D_LEASE&&OR3D_LEASE.base12)rows.push([I.price,'Rent shown','Prices are the base rent for a 12-month lease. We offer '+(OR3D_LEASE.terms?OR3D_LEASE.terms+' month':'other')+' leases, and rent varies by lease length.']);
 var lg=document.createElement('div');lg.className='or3d-legend';lg.id='or3dLegend';lg.setAttribute('role','dialog');lg.setAttribute('aria-labelledby','or3dLegendT');
-lg.innerHTML='<div class="lg-h"><b id="or3dLegendT">How to use the map</b><button type="button" class="lg-x" aria-label="Close">\u00d7</button></div><ul>'+rows.map(function(r){return '<li><div class="ic">'+r[0]+'</div><div><b>'+r[1]+'</b><span>'+r[2]+'</span></div></li>';}).join('')+'</ul><p class="lg-f">The 2D button shows a flat map from above. Press 3D to tilt it back.</p><button type="button" class="lg-ok">Got it</button>';
+lg.innerHTML='<div class="lg-h"><b id="or3dLegendT">How to use the map</b><button type="button" class="lg-x" aria-label="Close">\u00d7</button></div><ul>'+rows.map(function(r){return '<li><div class="ic">'+r[0]+'</div><div><b>'+r[1]+'</b><span>'+r[2]+'</span></div></li>';}).join('')+'</ul>'+(window.OR3D_UI&&(OR3D_UI.floorFirst||OR3D_UI.siteMap)?'':'<p class="lg-f">The 2D button shows a flat map from above. Press 3D to tilt it back.</p>')+'<button type="button" class="lg-ok">Got it</button>';
 map.appendChild(lg);
 var qb=document.createElement('button');qb.type='button';qb.className='cbtn or3d-q';qb.title='How to use the map';qb.setAttribute('aria-controls','or3dLegend');
 qb.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.3-2.5 4"/><circle cx="12" cy="17.3" r=".6" fill="currentColor"/></svg><span class="ql">How to use the map</span><span class="qs">Help</span>';
 if(mob()){qb.classList.add('mq');map.appendChild(qb);}else{btn.parentNode.insertBefore(qb,btn);}
 function showLg(on){lg.classList.toggle('on',on);qb.setAttribute('aria-expanded',String(on));if(on){qb.classList.remove('nudge');}}
 function closeLg(){showLg(false);try{localStorage.setItem('or3dHelpSeen','1');}catch(e){}qb.classList.remove('nudge');void qb.offsetWidth;qb.classList.add('nudge');qb.focus({preventScroll:true});}
-var seen=false;try{seen=localStorage.getItem('or3dHelpSeen')==='1';}catch(e){}if(window.OR3D_UI&&OR3D_UI.floorFirst)seen=true;
+var seen=false;try{seen=localStorage.getItem('or3dHelpSeen')==='1';}catch(e){}if(window.OR3D_UI&&(OR3D_UI.floorFirst||OR3D_UI.siteMap))seen=true;
 showLg(!seen);
 qb.addEventListener('click',function(){if(lg.classList.contains('on'))closeLg();else showLg(true);});
 lg.querySelector('.lg-x').addEventListener('click',closeLg);lg.querySelector('.lg-ok').addEventListener('click',closeLg);
