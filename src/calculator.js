@@ -21,7 +21,7 @@ function fees(a){
       if(on('holding')) oneTime.push({name:'Holding fee', amount:S.holding, sub:'Becomes your security deposit after move-in'});
       if(on('docSetup')) oneTime.push({name:'Documentation Setup Fee', amount:S.docSetup});
       if(on('service')&&a){ var rooms=Math.max(0,(+a.beds||0)+(+TF.carpetExtra||0)); oneTime.push({name:'Service fee', amount:serviceFee(S,rooms), sub:rooms?rooms+' carpeted room'+(rooms>1?'s':''):'No carpeted rooms'}); } }
-    if(on('petRent')&&!f.pets) pets={rent:S.petRent, fee:on('petFee')?S.petFee:0, other:on('petFee')?(S.petOther||0):0};
+    if(on('petRent')&&!f.pets) pets={rent:S.petRent, from:!!S.petRentHigh, fee:on('petFee')?S.petFee:0, other:on('petFee')?(S.petOther||0):0};
   }
   if(TF.utilities&&TF.utilities!=='[Airtable]') note={name:'Utilities', value:TF.utilities, sub:TF.utilitiesDesc||''};
   return {appFee:+f.appFee||(window.T2&&+window.T2.appFee)||(S&&S.appFee)||0, monthly:monthly||[], optional:optional, oneTime:oneTime||[], utilities:note, pets:pets};
@@ -132,7 +132,7 @@ function renderOut(){
   var a=cur.a, F=fees(a), t=termsFor(a,cur.date), term=t.filter(function(x){ return x.months===cur.months; })[0]||t[0];
   var rent=+term.rent, req=sum(F.monthly), total=rent+req;
   var opts=F.optional.filter(function(o,i){ return cur.opt[i]; }), P=F.pets, petOnce=null;
-  if(P&&cur.cats) opts=opts.concat([{name:'Pet rent ('+cur.cats+' cat'+(cur.cats>1?'s or dogs':' or dog')+')', amount:P.rent*cur.cats}]);
+  if(P&&cur.cats) opts=opts.concat([{name:'Pet rent'+(P.from?', from $'+P.rent+' each':'')+' ('+cur.cats+' cat'+(cur.cats>1?'s or dogs':' or dog')+')', amount:P.rent*cur.cats}]);
   if(P&&(cur.cats||cur.others)){ var pf=cur.cats?P.fee:Math.min(P.fee,P.other*cur.others); if(pf) petOnce={name:'Pet fee', amount:pf, sub:cur.cats?'Per home for cats and dogs':'$'+P.other+' per pet, up to $'+P.fee+' per home'}; }
   var optSum=sum(opts);
   var h='<div class="cc-sec"><h4>Monthly cost</h4><div class="cc-row"><span>Base rent, '+term.months+'-month lease</span><span>'+fmt(rent)+'</span></div>';
